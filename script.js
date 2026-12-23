@@ -414,21 +414,20 @@ async function submitResult(){
 
 let user = firebase.auth().currentUser;
 
-let killFile = document.getElementById("killImg").files[0];
+
 let qrFile = document.getElementById("qrImg").files[0];
 let matchId = document.getElementById("matchId").value;
 
-if(!killFile || !qrFile || !matchId){
+if( !qrFile || !matchId){
 alert("Fill all fields ❌");
 return;
 }
 
-let killUrl = await uploadImage(killFile);
+
 let qrUrl = await uploadImage(qrFile);
 
 await db.collection("results").add({
 user: user.email,
-killImg: killUrl,
 qrImg: qrUrl,
 matchId: matchId,
 status: "pending",
@@ -555,7 +554,6 @@ return;
 }
 
 let amount = document.getElementById("amount").value;
-let killFile = document.getElementById("killImgW").files[0];
 let qrFile = document.getElementById("qrImgW").files[0];
 let matchId = document.getElementById("matchIdW").value;
 
@@ -564,25 +562,19 @@ alert("Fill required fields ❌");
 return;
 }
 
-if(!killFile || !qrFile){
-alert("Upload screenshots ❌");
-return;
-}
 
 try{
-
-let killUrl = await uploadImage(killFile);  
+  
 let qrUrl = await uploadImage(qrFile);  
 
-if(!killUrl || !qrUrl){  
+if(!qrUrl){  
   alert("Image upload failed ❌");  
   return;  
 }  
 
 await db.collection("withdraw").add({  
   user: user.email,  
-  amount: Number(amount),  
-  killImg: killUrl,  
+  amount: Number(amount),   
   qrImg: qrUrl,  
   matchId: matchId,  
   status: "pending",  
