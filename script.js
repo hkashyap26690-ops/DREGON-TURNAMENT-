@@ -62,33 +62,43 @@ const currentId = new URLSearchParams(window.location.search).get("id");
 const auth = firebase.auth();
 
 // 🔐 GOOGLE LOGIN
-function login(){
 
-  const provider = new firebase.auth.GoogleAuthProvider();
+async function login() {
+  try {
+    // APK में Native Google Login
+    if (window.Capacitor &&
+        window.Capacitor.isNativePlatform() &&
+        window.FirebaseAuthentication) {
 
-  firebase.auth().signInWithPopup(provider)
+      const result =
+        await window.FirebaseAuthentication.signInWithGoogle();
 
-  .then((result) => {
+      const idToken = result.credential?.idToken;
 
-    console.log("LOGIN SUCCESS");
+      if (!idToken) {
+        throw new Error("Google ID Token नहीं मिला");
+      }
 
-    // session save hone do
-    setTimeout(() => {
+      const credential =
+        firebase.auth.GoogleAuthProvider.credential(idToken);
 
-      window.location.href = "home.html";
+      await firebase.auth().signInWithCredential(credential);
 
-    }, 1500);
+    } else {
+      // Chrome website में पुराना Google Login
+      const provider = new firebase.auth.GoogleAuthProvider();
 
-  })
+      await firebase.auth().signInWithPopup(provider);
+    }
 
-  .catch((error) => {
+    window.location.href = "home.html";
 
-    console.log(error);
-    alert(error.message);
-
-  });
-
+  } catch (error) {
+    console.error("Google Login Error:", error);
+    alert(error.message || "Google Login failed");
+  }
 }
+
 
 // 🚪 LOGOUT
 function logout(){
