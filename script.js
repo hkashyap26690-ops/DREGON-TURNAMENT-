@@ -67,45 +67,54 @@ const currentId = new URLSearchParams(window.location.search).get("id");
 // Auth reference
 const auth = firebase.auth();
 
-// 🔐 GOOGLE LOGIN
 
+// 🔐 GOOGLE LOGIN
 
 async function login() {
   try {
+    const provider = new firebase.auth.GoogleAuthProvider();
+
+    provider.setCustomParameters({
+      prompt: "select_account"
+    });
+
     if (
       window.Capacitor &&
       window.Capacitor.isNativePlatform()
     ) {
-      if (!FirebaseAuthentication) {
-        throw new Error("Native Google Login plugin load नहीं हुआ");
-      }
+      // APK: Google login through browser
+      const redirectUrl =
+        "https://ff-turnament-51357.firebaseapp.com/__/auth/handler";
 
-      const result =
-        await FirebaseAuthentication.signInWithGoogle();
+      const result = await firebase.auth().signInWithRedirect(provider);
 
-      const idToken = result.credential?.idToken;
-
-      if (!idToken) {
-        throw new Error("Google ID Token नहीं मिला");
-      }
-
-      const credential =
-        firebase.auth.GoogleAuthProvider.credential(idToken);
-
-      await firebase.auth().signInWithCredential(credential);
+      console.log("Google redirect started:", redirectUrl);
+      return result;
 
     } else {
-      const provider = new firebase.auth.GoogleAuthProvider();
+      // Website: Google popup login
       await firebase.auth().signInWithPopup(provider);
-    }
 
-    window.location.href = "home.html";
+      window.location.href = "home.html";
+    }
 
   } catch (error) {
     console.error("Google Login Error:", error);
     alert(error.message || "Google Login failed");
   }
 }
+
+// Check login result after browser redirect
+firebase.auth().getRedirectResult()
+  .then((result) => {
+    if (result && result.user) {
+      window.location.href = "home.html";
+    }
+  })
+  .catch((error) => {
+    console.error("Google Redirect Error:", error);
+    alert(error.message || "Google Login failed");
+  });
 
 
 // 🚪 LOGOUT
