@@ -5,6 +5,16 @@ function setText(id, text){
   }
 }
 
+// Native Capacitor Firebase Authentication
+let FirebaseAuthentication = null;
+
+if (window.Capacitor && window.Capacitor.isNativePlatform()) {
+  const { FirebaseAuthentication: FirebaseAuthPlugin } =
+    window.Capacitor.Plugins;
+
+  FirebaseAuthentication = FirebaseAuthPlugin;
+}
+
 const CLOUD_NAME = "dqiofruox";
 const UPLOAD_PRESET = "ff_upload";
 
@@ -65,13 +75,16 @@ const auth = firebase.auth();
 
 async function login() {
   try {
-    // APK में Native Google Login
-    if (window.Capacitor &&
-        window.Capacitor.isNativePlatform() &&
-        window.FirebaseAuthentication) {
+    if (
+      window.Capacitor &&
+      window.Capacitor.isNativePlatform()
+    ) {
+      if (!FirebaseAuthentication) {
+        throw new Error("Native Firebase plugin उपलब्ध नहीं है");
+      }
 
       const result =
-        await window.FirebaseAuthentication.signInWithGoogle();
+        await FirebaseAuthentication.signInWithGoogle();
 
       const idToken = result.credential?.idToken;
 
@@ -85,9 +98,7 @@ async function login() {
       await firebase.auth().signInWithCredential(credential);
 
     } else {
-      // Chrome website में पुराना Google Login
       const provider = new firebase.auth.GoogleAuthProvider();
-
       await firebase.auth().signInWithPopup(provider);
     }
 
