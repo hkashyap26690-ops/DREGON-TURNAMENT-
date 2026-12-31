@@ -69,30 +69,43 @@ const auth = firebase.auth();
 
 
 // 🔐 GOOGLE LOGIN
-
 async function login() {
   try {
-    const provider = new firebase.auth.GoogleAuthProvider();
-
-    provider.setCustomParameters({
-      prompt: "select_account"
-    });
-
     if (
       window.Capacitor &&
       window.Capacitor.isNativePlatform()
     ) {
-      // APK: Google login through browser
-      const redirectUrl =
-        "https://ff-turnament-51357.firebaseapp.com/__/auth/handler";
+      if (!FirebaseAuthentication) {
+        throw new Error("Native Google Login plugin load nahi hua");
+      }
 
-      const result = await firebase.auth().signInWithRedirect(provider);
+      // Native Google Login inside APK
+      const result =
+        await FirebaseAuthentication.signInWithGoogle({
+          useCredentialManager: false
+        });
 
-      console.log("Google redirect started:", redirectUrl);
-      return result;
+      const idToken = result.credential?.idToken;
+
+      if (!idToken) {
+        throw new Error("Google ID Token nahi mila");
+      }
+
+      const credential =
+        firebase.auth.GoogleAuthProvider.credential(idToken);
+
+      await firebase.auth().signInWithCredential(credential);
+
+      window.location.href = "home.html";
 
     } else {
-      // Website: Google popup login
+      // Normal website Google Login
+      const provider = new firebase.auth.GoogleAuthProvider();
+
+      provider.setCustomParameters({
+        prompt: "select_account"
+      });
+
       await firebase.auth().signInWithPopup(provider);
 
       window.location.href = "home.html";
@@ -103,18 +116,6 @@ async function login() {
     alert(error.message || "Google Login failed");
   }
 }
-
-// Check login result after browser redirect
-firebase.auth().getRedirectResult()
-  .then((result) => {
-    if (result && result.user) {
-      window.location.href = "home.html";
-    }
-  })
-  .catch((error) => {
-    console.error("Google Redirect Error:", error);
-    alert(error.message || "Google Login failed");
-  });
 
 
 // 🚪 LOGOUT
