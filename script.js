@@ -6,14 +6,10 @@ function setText(id, text){
 }
 
 // Native Capacitor Firebase Authentication
-let FirebaseAuthentication = null;
-
-if (window.Capacitor && window.Capacitor.isNativePlatform()) {
-  const { FirebaseAuthentication: FirebaseAuthPlugin } =
-    window.Capacitor.Plugins;
-
-  FirebaseAuthentication = FirebaseAuthPlugin;
-}
+const FirebaseAuthentication =
+  window.FirebaseAuthentication ||
+  window.Capacitor?.Plugins?.FirebaseAuthentication ||
+  null;
 
 const CLOUD_NAME = "dqiofruox";
 const UPLOAD_PRESET = "ff_upload";
@@ -73,6 +69,7 @@ const auth = firebase.auth();
 
 // 🔐 GOOGLE LOGIN
 
+
 async function login() {
   try {
     if (
@@ -80,7 +77,7 @@ async function login() {
       window.Capacitor.isNativePlatform()
     ) {
       if (!FirebaseAuthentication) {
-        throw new Error("Native Firebase plugin उपलब्ध नहीं है");
+        throw new Error("Native Google Login plugin load नहीं हुआ");
       }
 
       const result =
