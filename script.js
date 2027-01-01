@@ -81,9 +81,10 @@ async function login() {
       }
 
       const result =
-        await window.FirebaseAuthentication.signInWithGoogle({
-  useCredentialManager: false
-});
+  await window.FirebaseAuthentication.signInWithGoogle({
+    useCredentialManager: false
+  });
+
       
 
       const idToken = result.credential?.idToken;
