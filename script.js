@@ -82,8 +82,9 @@ async function login() {
 
       const result =
         await window.FirebaseAuthentication.signInWithGoogle({
-          skipNativeAuth: true
-        });
+  useCredentialManager: false
+});
+      
 
       const idToken = result.credential?.idToken;
 
