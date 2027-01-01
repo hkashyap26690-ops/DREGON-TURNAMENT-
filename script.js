@@ -69,20 +69,20 @@ const auth = firebase.auth();
 
 
 // 🔐 GOOGLE LOGIN
+
 async function login() {
   try {
     if (
       window.Capacitor &&
       window.Capacitor.isNativePlatform()
     ) {
-      if (!FirebaseAuthentication) {
+      if (!window.FirebaseAuthentication) {
         throw new Error("Native Google Login plugin load nahi hua");
       }
 
-      // Native Google Login inside APK
       const result =
-        await FirebaseAuthentication.signInWithGoogle({
-          useCredentialManager: false
+        await window.FirebaseAuthentication.signInWithGoogle({
+          skipNativeAuth: true
         });
 
       const idToken = result.credential?.idToken;
@@ -99,7 +99,6 @@ async function login() {
       window.location.href = "home.html";
 
     } else {
-      // Normal website Google Login
       const provider = new firebase.auth.GoogleAuthProvider();
 
       provider.setCustomParameters({
