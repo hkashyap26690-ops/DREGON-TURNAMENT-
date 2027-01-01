@@ -1,555 +1,477 @@
-*{
-  box-sizing:border-box;
-  -webkit-tap-highlight-color:transparent;
+
+/* ==========================================
+   DREGON TOURNAMENT - PREMIUM APP UI
+   Black • Orange • Blue • Smooth Glass
+========================================== */
+
+:root {
+  --bg: #05070b;
+  --panel: #111620;
+  --panel2: #171d29;
+  --orange: #ff7200;
+  --orange2: #ffad19;
+  --blue: #159cff;
+  --green: #16c784;
+  --red: #ff3154;
+  --text: #ffffff;
+  --muted: #aeb6c5;
+  --line: rgba(255,255,255,.09);
+  --glow: 0 0 22px rgba(255,114,0,.16);
 }
 
-html,
-body{
-  margin:0;
-  padding:0;
-  min-height:100%;
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: calc(115px + env(safe-area-inset-bottom, 0px));
+
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+
   background:
-    radial-gradient(circle at 20% 10%, rgba(255,102,0,.14), transparent 30%),
-    radial-gradient(circle at 90% 30%, rgba(0,180,255,.10), transparent 28%),
+    radial-gradient(ellipse at 8% 5%, rgba(255,102,0,.13), transparent 32%),
+    radial-gradient(ellipse at 95% 24%, rgba(0,145,255,.11), transparent 34%),
+    radial-gradient(ellipse at 50% 100%, rgba(255,102,0,.045), transparent 40%),
     #05070b;
-  color:#fff;
-  font-family:Arial,Helvetica,sans-serif;
-  overflow-x:hidden;
+
+  overflow-x: hidden;
 }
 
-body{
-  padding-bottom:90px;
+/* ==========================================
+   HEADINGS
+========================================== */
+
+h1, h2, h3, h4 {
+  color: #fff;
+  margin-top: 0;
+  letter-spacing: .3px;
 }
 
-/* =========================
+h1, h2 {
+  text-shadow: 0 0 18px rgba(255,114,0,.15);
+}
+
+#app > h2 {
+  text-align: center;
+  margin: 22px 12px 25px;
+  padding: 10px;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+/* ==========================================
    HEADER
-========================= */
+========================================== */
 
-.header{
-  position:sticky;
-  top:0;
-  z-index:1000;
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 
-  padding:17px 15px;
+  margin: 9px 12px 15px;
+  padding: 17px 15px;
 
-  background:rgba(8,10,15,.88);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
+  text-align: center;
 
-  border-bottom:1px solid rgba(255,102,0,.25);
+  background: rgba(13,16,24,.92);
+  border: 1px solid rgba(255,114,0,.28);
+  border-radius: 17px;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 
   box-shadow:
-    0 5px 25px rgba(0,0,0,.45),
-    0 1px 15px rgba(255,102,0,.08);
+    0 8px 25px rgba(0,0,0,.35),
+    0 0 18px rgba(255,114,0,.07);
 }
 
 .header h1,
-.header h2{
-  margin:0;
-  text-align:center;
-  color:#ff7417;
-  letter-spacing:.5px;
-  text-shadow:0 0 15px rgba(255,102,0,.45);
+.header h2 {
+  margin: 0;
+  color: var(--orange2);
+  font-size: 23px;
+  text-shadow: 0 0 15px rgba(255,114,0,.35);
 }
 
-.logout{
-  float:right;
-  color:#ff5555;
-  font-weight:bold;
-  cursor:pointer;
+.logout {
+  float: right;
+  color: #ff5368;
+  font-weight: bold;
 }
 
-/* =========================
-   CENTER
-========================= */
+/* ==========================================
+   CARDS
+========================================== */
 
-.center{
-  text-align:center;
-  margin:70px 15px 30px;
-}
-
-.center h1,
-.center h2{
-  color:#ff7417;
-  text-shadow:0 0 18px rgba(255,102,0,.4);
-}
-
-/* =========================
-   TOURNAMENT / ADMIN CARD
-========================= */
-
-.tour-card{
-  position:relative;
+.tour-card,
+.profile-card,
+.menu-card {
+  position: relative;
 
   background:
-    linear-gradient(
-      145deg,
-      rgba(25,29,38,.96),
-      rgba(10,12,17,.96)
-    );
+    linear-gradient(145deg,
+      rgba(25,31,43,.97),
+      rgba(11,15,23,.98));
 
-  margin:14px 10px;
-  padding:18px;
-
-  border-radius:18px;
-
-  border:1px solid rgba(255,255,255,.07);
+  border: 1px solid var(--line);
+  border-radius: 19px;
 
   box-shadow:
-    0 10px 30px rgba(0,0,0,.45),
-    inset 0 1px 0 rgba(255,255,255,.04);
+    0 10px 28px rgba(0,0,0,.35),
+    inset 0 1px 0 rgba(255,255,255,.035);
 
   transition:
-    transform .2s ease,
+    transform .22s ease,
+    border-color .22s ease,
+    box-shadow .22s ease;
+}
+
+.tour-card {
+  margin: 15px 11px;
+  padding: 18px;
+  overflow: hidden;
+}
+
+.tour-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  bottom: 17px;
+  width: 3px;
+
+  background: linear-gradient(
+    to bottom,
+    #ffad19,
+    #ff5b00
+  );
+
+  border-radius: 5px;
+  box-shadow: 0 0 13px rgba(255,114,0,.65);
+}
+
+.tour-card img {
+  max-width: 100%;
+  object-fit: cover;
+}
+
+.tour-card h3 {
+  margin: 13px 0;
+  color: #ffad36;
+  font-size: 19px;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin: 14px 12px;
+  padding: 20px;
+}
+
+.menu-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin: 12px;
+  padding: 19px;
+
+  cursor: pointer;
+}
+
+.menu-card:active,
+.tour-card:active {
+  transform: scale(.985);
+  border-color: rgba(255,114,0,.45);
+}
+
+/* ==========================================
+   PROFILE AVATAR
+========================================== */
+
+.avatar {
+  width: 66px;
+  height: 66px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: linear-gradient(135deg,#ffad19,#ff6500);
+
+  border: 2px solid rgba(255,255,255,.22);
+
+  color: white;
+  font-size: 27px;
+  font-weight: bold;
+
+  box-shadow: 0 0 24px rgba(255,114,0,.3);
+}
+
+/* ==========================================
+   ALL BUTTONS
+========================================== */
+
+button {
+  min-height: 44px;
+  padding: 12px 16px;
+  margin-top: 9px;
+
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 13px;
+
+  background: linear-gradient(135deg,#ffad19,#ff6500);
+  color: white;
+
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 17px rgba(255,102,0,.19);
+
+  transition:
+    transform .18s ease,
+    filter .18s ease,
+    box-shadow .18s ease;
+}
+
+button:active {
+  transform: scale(.96);
+  filter: brightness(1.12);
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Green buttons */
+
+button.approve,
+button.success {
+  background: linear-gradient(135deg,#16c784,#078653);
+  box-shadow: 0 5px 17px rgba(22,199,132,.18);
+}
+
+/* Red buttons */
+
+button.reject,
+button.delete,
+button.logout-btn {
+  background: linear-gradient(135deg,#ff3154,#c80e38);
+  box-shadow: 0 5px 17px rgba(255,49,84,.18);
+}
+
+/* ==========================================
+   INPUTS
+========================================== */
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 49px;
+
+  padding: 13px 15px;
+  margin: 8px 0;
+
+  color: #fff;
+  background: rgba(18,23,33,.96);
+
+  border: 1px solid rgba(255,255,255,.11);
+  border-radius: 13px;
+
+  outline: none;
+  font-size: 15px;
+  font-family: inherit;
+
+  transition:
     border-color .2s ease,
     box-shadow .2s ease;
 }
 
-.tour-card:hover{
-  transform:translateY(-2px);
-
-  border-color:rgba(255,102,0,.45);
-
-  box-shadow:
-    0 12px 35px rgba(0,0,0,.55),
-    0 0 22px rgba(255,102,0,.12);
-}
-
-.tour-card::before{
-  content:"";
-  position:absolute;
-  left:0;
-  top:15px;
-  bottom:15px;
-
-  width:3px;
-
-  border-radius:5px;
-
-  background:#ff6600;
-
-  box-shadow:0 0 12px rgba(255,102,0,.7);
-}
-
-/* =========================
-   PROFILE
-========================= */
-
-.profile-card{
-  display:flex;
-  align-items:center;
-
-  margin:14px 10px;
-  padding:18px;
-
-  background:rgba(18,21,29,.9);
-
-  border:1px solid rgba(255,255,255,.07);
-
-  border-radius:18px;
-
-  box-shadow:
-    0 10px 30px rgba(0,0,0,.4),
-    inset 0 1px 0 rgba(255,255,255,.04);
-}
-
-.avatar{
-  width:62px;
-  height:62px;
-
-  flex-shrink:0;
-
-  border-radius:50%;
-
-  display:flex;
-  align-items:center;
-  justify-content:center;
-
-  margin-right:13px;
-
-  font-size:25px;
-  font-weight:bold;
-
-  background:
-    linear-gradient(135deg,#ff6600,#ff9d00);
-
-  color:white;
-
-  border:2px solid rgba(255,255,255,.15);
-
-  box-shadow:
-    0 0 20px rgba(255,102,0,.35);
-}
-
-/* =========================
-   MENU
-========================= */
-
-.menu-card{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-
-  margin:11px 10px;
-  padding:17px;
-
-  background:
-    linear-gradient(
-      135deg,
-      rgba(25,29,38,.95),
-      rgba(13,16,22,.95)
-    );
-
-  border:1px solid rgba(255,255,255,.06);
-
-  border-radius:15px;
-
-  cursor:pointer;
-
-  transition:.2s ease;
-
-  box-shadow:0 8px 25px rgba(0,0,0,.35);
-}
-
-.menu-card:hover{
-  transform:translateX(3px);
-
-  border-color:rgba(255,102,0,.4);
-
-  box-shadow:
-    0 8px 25px rgba(0,0,0,.45),
-    0 0 18px rgba(255,102,0,.1);
-}
-
-.menu-card:active{
-  transform:scale(.97);
-}
-
-/* =========================
-   BUTTONS
-========================= */
-
-button{
-  width:100%;
-
-  padding:13px 15px;
-  margin-top:9px;
-
-  border:none;
-  border-radius:12px;
-
-  background:
-    linear-gradient(
-      135deg,
-      #ff6600,
-      #ff8a00
-    );
-
-  color:white;
-
-  font-size:15px;
-  font-weight:bold;
-
-  cursor:pointer;
-
-  box-shadow:
-    0 5px 18px rgba(255,102,0,.2);
-
-  transition:
-    transform .15s ease,
-    box-shadow .15s ease,
-    filter .15s ease;
-}
-
-button:hover{
-  filter:brightness(1.08);
-
-  box-shadow:
-    0 7px 22px rgba(255,102,0,.35);
-}
-
-button:active{
-  transform:scale(.96);
-}
-
-/* =========================
-   GREEN ACTION
-========================= */
-
-button.approve,
-button.success{
-  background:
-    linear-gradient(
-      135deg,
-      #00a85a,
-      #00d878
-    );
-
-  box-shadow:
-    0 5px 18px rgba(0,210,110,.18);
-}
-
-/* =========================
-   RED ACTION
-========================= */
-
-button.reject,
-.delete,
-.logout-btn{
-  background:
-    linear-gradient(
-      135deg,
-      #d41435,
-      #ff304f
-    );
-
-  box-shadow:
-    0 5px 18px rgba(255,30,70,.18);
-}
-
-/* =========================
-   LOGOUT
-========================= */
-
-.logout-btn{
-  width:calc(100% - 20px);
-
-  margin:22px 10px;
-
-  padding:14px;
-
-  font-size:15px;
-
-  border-radius:13px;
-}
-
-/* =========================
-   TEXT
-========================= */
-
-p{
-  background:rgba(255,255,255,.035);
-
-  padding:10px 12px;
-
-  border-radius:9px;
-
-  margin:8px 0;
-
-  color:#ddd;
-
-  border:1px solid rgba(255,255,255,.04);
-}
-
-h1,h2,h3{
-  margin-top:0;
-}
-
-/* =========================
-   BOTTOM NAV
-========================= */
-
-.bottom-nav{
-  position:fixed;
-
-  left:0;
-  right:0;
-  bottom:0;
-
-  z-index:2000;
-
-  display:flex;
-
-  padding:8px 6px;
-
-  background:rgba(8,10,15,.92);
-
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-
-  border-top:1px solid rgba(255,102,0,.22);
-
-  box-shadow:
-    0 -8px 30px rgba(0,0,0,.5);
-}
-
-.bottom-nav button{
-  flex:1;
-
-  margin:0 3px;
-
-  padding:10px 5px;
-
-  background:transparent;
-
-  color:#aaa;
-
-  border:none;
-
-  box-shadow:none;
-
-  font-size:13px;
-
-  border-radius:11px;
-}
-
-.bottom-nav button:hover{
-  background:rgba(255,102,0,.08);
-  color:#ff791c;
-}
-
-.bottom-nav button:active{
-  transform:scale(.94);
-}
-
-/* =========================
-   INPUTS
-========================= */
-
-input,
-select,
-textarea{
-  width:100%;
-
-  padding:13px 14px;
-
-  margin:7px 0;
-
-  background:#10131a;
-
-  color:white;
-
-  border:1px solid #282d38;
-
-  border-radius:11px;
-
-  outline:none;
-
-  font-size:14px;
-
-  transition:.2s ease;
-}
-
 input:focus,
 select:focus,
-textarea:focus{
-  border-color:#ff6600;
+textarea:focus {
+  border-color: rgba(255,135,25,.85);
 
   box-shadow:
-    0 0 0 3px rgba(255,102,0,.08),
-    0 0 15px rgba(255,102,0,.12);
+    0 0 0 3px rgba(255,114,0,.09),
+    0 0 17px rgba(255,114,0,.12);
 }
 
-/* =========================
-   SCROLLBAR
-========================= */
-
-::-webkit-scrollbar{
-  width:5px;
+input::placeholder,
+textarea::placeholder {
+  color: #8992a1;
 }
 
-::-webkit-scrollbar-track{
-  background:#05070b;
+input[type="file"] {
+  padding: 12px;
+  color: #cbd1dc;
 }
 
-::-webkit-scrollbar-thumb{
-  background:#343943;
-  border-radius:10px;
+input[type="file"]::file-selector-button {
+  padding: 9px 12px;
+  margin-right: 10px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #ff7900;
+  color: white;
+  font-weight: bold;
 }
 
-::-webkit-scrollbar-thumb:hover{
-  background:#ff6600;
+/* ==========================================
+   TEXT
+========================================== */
+
+p {
+  color: #d2d7e0;
+  line-height: 1.5;
 }
 
-/* =========================
-   MOBILE
-========================= */
+.tour-card p {
+  padding: 9px 11px;
+  margin: 8px 0;
 
-@media(max-width:480px){
-
-  .tour-card{
-    margin:12px 8px;
-    padding:16px;
-  }
-
-  .profile-card{
-    margin:12px 8px;
-  }
-
-  .menu-card{
-    margin:10px 8px;
-  }
-
-  button{
-    font-size:14px;
-  }
-
-  }
-/* =================================
-   📱 FLOATING SOCIAL BUTTONS
-================================= */
-
-.social-float{
-  position:fixed;
-  right:16px;
-  bottom:95px;
-
-  display:flex;
-  flex-direction:column;
-  gap:13px;
-
-  z-index:99999;
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.045);
+  border-radius: 9px;
 }
 
-/* Common Button */
+/* ==========================================
+   BOTTOM NAV - APP STYLE
+========================================== */
 
-.social-btn{
-  width:60px;
-  height:60px;
+.bottom-nav {
+  position: fixed;
 
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
 
-  border-radius:50%;
+  z-index: 2000;
 
-  text-decoration:none;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
 
-  border:3px solid rgba(255,255,255,.75);
+  padding: 8px 6px;
+
+  background: rgba(13,16,24,.97);
+
+  border: 1px solid rgba(255,114,0,.36);
+  border-radius: 21px;
 
   box-shadow:
-    0 8px 25px rgba(0,0,0,.45);
+    0 7px 28px rgba(0,0,0,.58),
+    0 0 18px rgba(255,114,0,.07);
 
-  transition:
-    transform .2s ease,
-    box-shadow .2s ease;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
 }
 
-/* Logo */
+.bottom-nav button {
+  width: auto;
+  min-width: 0;
+  min-height: 45px;
+  flex: 1;
 
-.social-btn svg{
-  width:32px;
-  height:32px;
+  margin: 0 3px;
+  padding: 10px 3px;
 
-  fill:white;
+  background: transparent;
+  color: #c2c7d1;
 
-  display:block;
+  border: none;
+  border-radius: 13px;
+
+  box-shadow: none;
+
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
-/* Telegram */
-
-.telegram{
-  background:#229ED9;
-
-  box-shadow:
-    0 0 22px rgba(34,158,217,.45),
-    0 8px 25px rgba(0,0,0,.4);
+.bottom-nav button:active {
+  background: rgba(255,114,0,.15);
+  color: #ffad36;
 }
 
-/* Instagram */
+/* ==========================================
+   FLOATING SOCIAL BUTTONS
+========================================== */
 
-.instagram{
-  background:linear-gradient(
+.social-float {
+  position: fixed;
+
+  right: 16px;
+  bottom: calc(105px + env(safe-area-inset-bottom, 0px));
+
+  z-index: 1500;
+
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.social-btn {
+  width: 58px;
+  height: 58px;
+  min-height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0;
+  padding: 0;
+
+  border: 3px solid rgba(255,255,255,.8);
+  border-radius: 50%;
+
+  text-decoration: none;
+
+  transition: transform .2s ease;
+}
+
+.social-btn:active {
+  transform: scale(.88);
+}
+
+.social-btn svg {
+  width: 30px;
+  height: 30px;
+  fill: white;
+}
+
+.telegram {
+  background: #229ed9;
+  box-shadow: 0 0 22px rgba(34,158,217,.4);
+}
+
+.instagram {
+  background: linear-gradient(
     135deg,
     #833ab4,
     #c13584,
@@ -558,136 +480,143 @@ textarea:focus{
     #fcb045
   );
 
-  box-shadow:
-    0 0 22px rgba(225,48,108,.45),
-    0 8px 25px rgba(0,0,0,.45);
+  box-shadow: 0 0 22px rgba(225,48,108,.4);
 }
 
-.instagram img{
-  width:34px !important;
-  height:34px !important;
-  display:block;
-  object-fit:contain;
+.instagram img {
+  width: 33px !important;
+  height: 33px !important;
+  object-fit: contain;
 }
 
-/* Touch effect */
+/* ==========================================
+   TOURNAMENT TABS
+========================================== */
 
-.social-btn:active{
-  transform:scale(.86);
-}
-
-/* Hover */
-
-.social-btn:hover{
-  transform:scale(1.08);
-}
-
-/* Mobile */
-
-@media(max-width:480px){
-
-  .social-float{
-    right:14px;
-    bottom:88px;
-    gap:11px;
-  }
-
-  .social-btn{
-    width:56px;
-    height:56px;
-  }
-
-  .social-btn svg{
-    width:29px;
-    height:29px;
-  }
-
-}
-/* =================================
-   DREGON APP - INSTAGRAM STYLE SAFE UI
-================================= */
-
-/* Phone status bar se safe distance */
-html {
-  min-height: 100%;
-  scroll-padding-top: 25px;
-}
-
-body {
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: calc(105px + env(safe-area-inset-bottom, 0px));
-}
-
-/* Top header */
-.header {
-  top: 0;
-  margin: 8px 10px 0;
-  padding: 17px 15px;
-  border: 1px solid rgba(255, 102, 0, .28);
-  border-radius: 16px;
-}
-
-/* Bottom navigation - Instagram style */
-.bottom-nav {
-  position: fixed;
-  left: 12px;
-  right: 12px;
-  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-
+#app > div:has(#btnUp) {
   display: flex;
-  align-items: center;
-  justify-content: space-around;
+  gap: 9px;
 
-  padding: 8px 6px;
+  margin: 14px 14px 22px !important;
+  padding: 6px;
 
-  background: rgba(12, 14, 20, .97);
-  border: 1px solid rgba(255, 102, 0, .38);
-  border-radius: 20px;
+  background: rgba(18,23,33,.96);
 
-  box-shadow:
-    0 5px 25px rgba(0, 0, 0, .65),
-    0 0 15px rgba(255, 102, 0, .08);
+  border: 1px solid rgba(255,145,35,.27);
+  border-radius: 18px;
 
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-
-  z-index: 2000;
+  box-shadow: 0 6px 20px rgba(0,0,0,.3);
 }
 
-.bottom-nav button {
-  width: auto;
-  min-width: 0;
+#btnUp,
+#btnCom {
   flex: 1;
+  min-height: 49px;
 
-  margin: 0 3px;
-  padding: 11px 3px;
+  margin: 0;
+  padding: 12px 8px;
 
-  border: none;
+  border: 1px solid transparent !important;
   border-radius: 13px;
 
-  background: transparent;
-  color: #bfc3cc;
+  background: #202633 !important;
+  color: #c0c6d1 !important;
 
-  font-size: 13px;
-  white-space: nowrap;
-  box-shadow: none;
+  font-size: 14px;
+  font-weight: 750;
+
+  box-shadow: none !important;
+
+  transition: .22s ease;
 }
 
-.bottom-nav button:active {
-  background: rgba(255, 102, 0, .15);
-  transform: scale(.96);
+#btnUp[style*="#ff9800"],
+#btnUp[style*="255, 152, 0"] {
+  background: linear-gradient(135deg,#ffad19,#ff6500) !important;
+  color: white !important;
+  border-color: rgba(255,190,90,.7) !important;
+  box-shadow: 0 4px 15px rgba(255,110,0,.25) !important;
 }
 
-/* Floating social buttons */
-.social-float {
-  bottom: calc(105px + env(safe-area-inset-bottom, 0px));
+#btnCom[style*="#4caf50"],
+#btnCom[style*="76, 175, 80"] {
+  background: linear-gradient(135deg,#20bd78,#087c54) !important;
+  color: white !important;
+  border-color: rgba(55,217,154,.5) !important;
+  box-shadow: 0 4px 15px rgba(20,190,120,.2) !important;
 }
 
-/* Small screen adjustments */
-@media(max-width:480px) {
-  .header {
-    margin-left: 8px;
-    margin-right: 8px;
+#btnUp:active,
+#btnCom:active {
+  transform: scale(.97);
+}
+
+/* ==========================================
+   CENTER CONTENT
+========================================== */
+
+.center {
+  text-align: center;
+  margin: 65px 15px 30px;
+}
+
+.center h1,
+.center h2 {
+  color: #ff9a27;
+}
+
+/* ==========================================
+   LOGOUT
+========================================== */
+
+.logout-btn {
+  width: calc(100% - 24px);
+  margin: 22px 12px;
+  min-height: 49px;
+  border-radius: 14px;
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05070b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #343d4b;
+  border-radius: 10px;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 480px) {
+
+  #app > h2 {
+    font-size: 23px;
+    margin-top: 20px;
+  }
+
+  .tour-card {
+    margin: 12px 9px;
+    padding: 16px;
+  }
+
+  .profile-card {
+    margin: 12px 9px;
+    padding: 17px;
+  }
+
+  .menu-card {
+    margin: 10px 9px;
+    padding: 17px;
   }
 
   .bottom-nav {
@@ -698,68 +627,16 @@ body {
   .bottom-nav button {
     font-size: 12px;
   }
+
+  .social-float {
+    right: 13px;
+    gap: 11px;
+  }
+
+  .social-btn {
+    width: 54px;
+    height: 54px;
+    min-height: 54px;
+  }
+
 }
-
-/* ===== DREGON TOURNAMENT TABS ===== */
-
-#app > h2 {
-  margin: 18px 12px 22px;
-  padding: 12px 0;
-  text-align: center;
-  color: #ffffff;
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: .5px;
-}
-
-/* Tab container */
-#app > div:has(#btnUp) {
-  display: flex;
-  gap: 10px;
-  margin: 14px 14px 22px !important;
-  padding: 6px;
-  background: #11151d;
-  border: 1px solid rgba(255, 140, 0, .25);
-  border-radius: 17px;
-  box-shadow: 0 5px 18px rgba(0,0,0,.3);
-}
-
-/* Both buttons */
-#btnUp,
-#btnCom {
-  flex: 1;
-  min-height: 49px;
-  padding: 12px 8px !important;
-  border: 1px solid transparent !important;
-  border-radius: 13px;
-  color: #b9bec9 !important;
-  background: #202530 !important;
-  font-size: 14px;
-  font-weight: 750;
-  letter-spacing: .3px;
-  transition: background .2s ease, transform .2s ease;
-}
-
-/* Upcoming active */
-#btnUp[style*="255, 152, 0"],
-#btnUp[style*="#ff9800"] {
-  background: linear-gradient(135deg,#ffad19,#ff6500) !important;
-  color: #ffffff !important;
-  border-color: #ffad35 !important;
-  box-shadow: 0 4px 13px rgba(255,110,0,.3);
-}
-
-/* Completed active */
-#btnCom[style*="76, 175, 80"],
-#btnCom[style*="#4caf50"] {
-  background: linear-gradient(135deg,#20bd78,#087c54) !important;
-  color: #ffffff !important;
-  border-color: #37d99a !important;
-  box-shadow: 0 4px 13px rgba(20,190,120,.25);
-}
-
-#btnUp:active,
-#btnCom:active {
-  transform: scale(.97);
-}
-
