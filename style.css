@@ -772,3 +772,32 @@ html {
   }
 }
 
+
+/* TOURNAMENT BACK BUTTON */
+
+.tour-back-wrap {
+  position: relative;
+  width: 100%;
+  padding: 12px 14px;
+  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  margin-top: 12px;
+}
+
+.tour-back-btn {
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  border-radius: 16px;
+  border: 1px solid rgba(255,140,30,.4);
+  background: linear-gradient(135deg,#202735,#10151e);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 750;
+  box-shadow: 0 7px 22px rgba(0,0,0,.4),
+              0 0 14px rgba(255,102,0,.1);
+}
+
+.tour-back-btn:active {
+  transform: scale(.97);
+}
+
