@@ -640,3 +640,135 @@ p {
   }
 
 }
+
+
+/* =====================================
+   DREGON - RULES & EDIT PROFILE UI
+   Premium Gaming / Smooth Mobile Design
+===================================== */
+
+/* Page spacing */
+body:has(h2) {
+  padding: 0 14px !important;
+  padding-top: calc(18px + env(safe-area-inset-top, 0px)) !important;
+  padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)) !important;
+  min-height: 100vh;
+}
+
+/* Page heading */
+body:has(h2) > h2 {
+  position: relative;
+  margin: 12px 0 25px;
+  padding: 17px 12px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg,#171c27,#0c1018);
+  border: 1px solid rgba(255,120,20,.35);
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.4),
+              0 0 18px rgba(255,102,0,.08);
+}
+
+/* Rules cards */
+body:has(h2) > p {
+  position: relative;
+  margin: 12px 0;
+  padding: 15px 15px 15px 19px;
+  line-height: 1.6;
+  font-size: 14px;
+  color: #e5e8ef;
+  background: linear-gradient(135deg,#171c27,#0d1119);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+body:has(h2) > p::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 13px;
+  bottom: 13px;
+  width: 3px;
+  border-radius: 5px;
+  background: linear-gradient(#ffb12b,#ff5700);
+  box-shadow: 0 0 10px rgba(255,102,0,.5);
+}
+
+/* Edit profile input */
+#newName {
+  display: block;
+  width: 100%;
+  margin: 20px 0 14px;
+  padding: 17px;
+  color: white;
+  background: #141923;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 15px;
+  font-size: 16px;
+  outline: none;
+}
+
+#newName:focus {
+  border-color: #ff8500;
+  box-shadow: 0 0 0 3px rgba(255,120,0,.12),
+              0 0 18px rgba(255,102,0,.12);
+}
+
+/* Page buttons */
+body:has(h2) > button {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  margin: 15px 0;
+  padding: 14px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 14px;
+  color: white;
+  font-size: 15px;
+  font-weight: 750;
+  background: linear-gradient(135deg,#ff9e0b,#ff6100);
+  box-shadow: 0 7px 20px rgba(255,102,0,.2);
+  transition: transform .2s ease, filter .2s ease;
+}
+
+body:has(h2) > button:active {
+  transform: scale(.97);
+  filter: brightness(1.15);
+}
+
+/* Back button */
+body:has(h2) > button:last-of-type {
+  margin-top: 25px;
+  background: linear-gradient(135deg,#202735,#111722);
+  border: 1px solid rgba(255,130,30,.35);
+  box-shadow: 0 6px 18px rgba(0,0,0,.3);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  overscroll-behavior-y: contain;
+}
+
+/* Mobile refinements */
+@media(max-width:480px) {
+  body:has(h2) {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  body:has(h2) > h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  body:has(h2) > p {
+    font-size: 13.5px;
+    padding: 14px 13px 14px 17px;
+  }
+}
+
